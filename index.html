@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>向前行 — 台語文 kap 多媒體製作期尾功課 (羅易文)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ncku-red: #8C1D40;
+      --ncku-red-dark: #68132E;
+      --ncku-gold: #C59B27;
+      --bg-paper: #FAF8F5;
+      --card-bg: #FFFFFF;
+      --text-main: #1F2421;
+      --text-sub: #4A5568;
+      --border-soft: #E5E0D8;
+      --highlight-bg: #FDF3F6;
+      --lyric-hanzi-size: 1.35rem;
+      --lyric-poj-size: 1.1rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頁首橫幅 */
+    header.hero {
+      background: linear-gradient(135deg, var(--ncku-red) 0%, var(--ncku-red-dark) 100%);
+      color: #FFFFFF;
+      padding: 2.75rem 1.5rem 2.5rem;
+      border-bottom: 4px solid var(--ncku-gold);
+      box-shadow: 0 4px 16px rgba(140, 29, 64, 0.15);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 1.25rem;
+    }
+
+    .student-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      border-left: 3px solid var(--ncku-gold);
+    }
+
+    .student-meta span strong {
+      color: #FBE6A2;
+      font-weight: 600;
+    }
+
+    /* 主內容區 */
+    main {
+      padding: 2rem 1.25rem 4.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 24px rgba(31, 36, 33, 0.04);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #F0ECE3;
+    }
+
+    .section-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ncku-red);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* 影片播放器區塊 */
+    .video-stage {
+      position: relative;
+      width: 100%;
+      background: #111315;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* 自訂雙語字幕疊加層 */
+    .subtitle-overlay {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 54px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.15s ease;
+    }
+
+    .subtitle-box {
+      display: inline-block;
+      background: rgba(15, 18, 20, 0.78);
+      backdrop-filter: blur(4px);
+      padding: 0.55rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-width: 92%;
+    }
+
+    .sub-hanzi {
+      color: #FFFFFF;
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    .sub-poj {
+      color: #FDE047;
+      font-size: clamp(0.92rem, 1.9vw, 1.2rem);
+      font-weight: 500;
+      margin-top: 0.15rem;
+      line-height: 1.5;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: #F7F4EE;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+
+    .dot.warn {
+      background: #F59E0B;
+    }
+
+    .fallback-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      border: 1px solid #D6CFC4;
+      color: var(--text-main);
+      padding: 0.35rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--ncku-red);
+      color: var(--ncku-red);
+    }
+
+    /* 歌詞控制列 */
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .toggle-btn {
+      background: #F5F2EB;
+      border: 1px solid #E2DCD0;
+      color: var(--text-sub);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-btn.active {
+      background: var(--ncku-red);
+      border-color: var(--ncku-red);
+      color: #FFFFFF;
+    }
+
+    .song-header {
+      text-align: center;
+      padding: 1rem 0 1.5rem;
+      border-bottom: 1px dashed var(--border-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .song-header h2 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.85rem;
+      color: var(--ncku-red);
+      margin-bottom: 0.35rem;
+    }
+
+    .song-credits {
+      color: var(--text-sub);
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* 歌詞列表與白話字排版優化 */
+    .lyrics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .lyric-line {
+      padding: 0.9rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: #FCFBF9;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lyric-line:hover {
+      background: #F6F2EA;
+      border-color: #E2D9C8;
+    }
+
+    .lyric-line.active-line {
+      background: var(--highlight-bg);
+      border-color: rgba(140, 29, 64, 0.35);
+      box-shadow: 0 3px 12px rgba(140, 29, 64, 0.08);
+    }
+
+    .lyric-time-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ncku-red);
+      background: rgba(140, 29, 64, 0.08);
+      padding: 0.1rem 0.45rem;
+      border-radius: 5px;
+      margin-bottom: 0.3rem;
+    }
+
+    .hanzi-text {
+      font-size: var(--lyric-hanzi-size);
+      font-weight: 700;
+      color: #1A202C;
+      line-height: 1.65;
+      letter-spacing: 0.04em;
+    }
+
+    .poj-text {
+      font-size: var(--lyric-poj-size);
+      font-weight: 500;
+      color: #3B4252;
+      line-height: 1.85; /* 充足行高避免白話字變音符號裁切 */
+      letter-spacing: 0.015em;
+      margin-top: 0.2rem;
+    }
+
+    body.mode-hanzi-only .poj-text {
+      display: none;
+    }
+
+    body.mode-poj-only .hanzi-text {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 1.2rem;
+      }
+      .subtitle-overlay {
+        bottom: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">國立成功大學台語師資班第二專長學分班公費第五期</span>
+        <span class="badge">張裕宏班</span>
+      </div>
+      <h1>台語文 kap 多媒體製作 期尾功課</h1>
+      <p class="hero-subtitle">台語流行經典《向前行》影音字幕整合 kap 漢字白話字對照</p>
+      <div class="student-meta">
+        <span>學員：<strong>羅易文</strong></span>
+        <span>學號：<strong>2025K5013</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 影片播放區塊 -->
+    <section class="card" aria-label="多媒體影片播放器">
+      <div class="section-header">
+        <h2 class="section-title">🎬 多媒體影片 kap 雙語字幕</h2>
+        <div class="controls-group">
+          <button type="button" class="toggle-btn active" id="btnToggleSub">顯示疊加字幕：開</button>
+        </div>
+      </div>
+
+      <div class="video-stage">
+        <video id="mainVideo" src="./向前行.mp4" controls autoplay muted preload="auto" playsinline>
+          您的瀏覽器不支援 HTML5 影片播放。
+        </video>
+
+        <div class="subtitle-overlay" id="subtitleOverlay" style="display: none;">
+          <div class="subtitle-box">
+            <div class="sub-hanzi" id="subHanzi"></div>
+            <div class="sub-poj" id="subPoj"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-pill" id="fileStatus">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">已連結同目錄檔案：向前行.mp4 / 向前行.srt（點擊下方歌詞可同步跳轉時間）</span>
+        </div>
+        <div class="fallback-controls">
+          <label class="btn-mini" for="localVideoInput">手動選取本地 MP4</label>
+          <input type="file" id="localVideoInput" accept="video/*" hidden />
+          <label class="btn-mini" for="localSrtInput">手動選取 SRT</label>
+          <input type="file" id="localSrtInput" accept=".srt,text/plain" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- 漢字與白話字對照歌詞區塊 -->
+    <section class="card" aria-label="漢字與白話字對照歌詞">
+      <div class="section-header">
+        <h2 class="section-title">📖 漢字 kap 白話字對照歌詞</h2>
+        <div class="controls-group">
+          <button type="button" class="toggle-btn active" data-mode="both">漢字 + 白話字</button>
+          <button type="button" class="toggle-btn" data-mode="hanzi">只看漢字</button>
+          <button type="button" class="toggle-btn" data-mode="poj">只看白話字</button>
+          <button type="button" class="toggle-btn" id="btnFontSize">字級：中</button>
+        </div>
+      </div>
+
+      <div class="song-header">
+        <h2>向前行</h2>
+        <p class="song-credits">作詞：林強 &nbsp;&nbsp;|&nbsp;&nbsp; 作曲：林強</p>
+      </div>
+
+      <div class="lyrics-list" id="lyricsList"></div>
+    </section>
+  </main>
+
+  <footer>
+    國立成功大學台語師資班第二專長學分班公費第五期（張裕宏班）｜台語文 kap 多媒體製作 期尾功課｜學員：羅易文（2025K5013）
+  </footer>
+
+  <!-- 內建備援 SRT 資料（確保本機直接雙擊開啟或網路延遲時仍可正常顯示時間軸） -->
+  <script id="embedded-srt" type="text/plain">
+1
+00:00:23,000 --> 00:00:31,000
+火車漸漸在起走
+Hóe-chhia chiām-chiām leh khí-kiâⁿ
+
+2
+00:00:31,000 --> 00:00:38,000
+再會我的故鄉和親戚
+chài-hōe goán kò͘-hiong kap chhin-chiâⁿ
+
+3
+00:00:38,000 --> 00:00:46,000
+親愛的父母再會吧
+Chhin-ài--ê pē-bú chài-hōe pa
+
+4
+00:00:46,000 --> 00:00:54,000
+鬥陣的朋友告辭啦
+tàu-tīn ê pêng-iú kò-sî--lah
+
+5
+00:00:54,000 --> 00:01:01,000
+阮欲來去台北打拼
+Góa beh laih-khì Tâi-pak phah-piàⁿ
+
+6
+00:01:01,000 --> 00:01:09,000
+聽人講啥咪好康的攏在那
+thiaⁿ lâng kóng siáⁿ-mih hó-khang=ê lóng tī hia
+
+7
+00:01:09,000 --> 00:01:17,000
+朋友笑我是愛做暝夢的憨子
+Pêng-iú chhiò góa sī ài chò bîn-bāng ê gōng-kiáⁿ
+
+8
+00:01:17,000 --> 00:01:25,000
+不管如何 路是自己走
+m̄-koán jû-hô lō͘ sī ka-kī kiâⁿ
+
+9
+00:01:25,000 --> 00:01:35,000
+OH!再會吧! OH!啥咪攏不驚
+O͘~! chài-hōe pa! O͘~! siáⁿ-mi̍h lóng m̄ kiaⁿ
+
+10
+00:01:40,000 --> 00:01:50,000
+OH!再會吧! OH!向前行
+O͘~! chài-hōe pa! O͘~! hiòng chêng kiâⁿ
+
+11
+00:01:56,000 --> 00:02:03,000
+車站一站一站過去啦
+Chhia-chām chi̍t-chām chi̍t-chām kòe-khì--lah
+
+12
+00:02:03,000 --> 00:02:11,000
+風景一幕一幕親像電影
+hong-kéng chi̍t-bō͘ chi̍t-bō͘ chhin-chhiūⁿ tiān-iáⁿ
+
+13
+00:02:11,000 --> 00:02:19,000
+把自己當作是男主角來搬
+Kā ka-kī tòng-chò sī lâm chú-kak lâi poaⁿ
+
+14
+00:02:19,000 --> 00:02:27,000
+雲遊四海可比是小飛俠
+hûn-iû sù-hái khó-pí sī sió-fe-ha̍p
+
+15
+00:02:27,000 --> 00:02:34,000
+不管是幼稚也是樂觀
+M̄-koán sī iù-tī ia̍h-sī lo̍k-koan
+
+16
+00:02:34,000 --> 00:02:41,000
+後果若按怎 自己就來擔
+hiō-kó nā àn-chóaⁿ ka-kī tō lâi taⁿ
+
+17
+00:02:41,000 --> 00:02:49,000
+原諒不孝的子兒吧
+Goân-liōng put-hàu ê kiáⁿ--jî pa
+
+18
+00:02:49,000 --> 00:02:57,000
+趁我還少年趕緊來打拼
+thàn góa koh siàu-liân kóaⁿ-kín lâi phah-piàⁿ
+
+19
+00:02:57,000 --> 00:03:07,000
+OH!再會吧! OH!啥咪攏不驚
+O͘~! chài-hōe pa! O͘~! siáⁿ-mi̍h lóng m̄ kiaⁿ
+
+20
+00:03:12,000 --> 00:03:22,000
+OH!再會吧! OH!向前行
+O͘~! chài-hōe pa! O͘~! hiòng chêng kiâⁿ
+
+21
+00:03:58,000 --> 00:04:06,000
+台北台北台北車站到啦
+Tâi-pak Tâi-pak Tâi-pak chhia-thâu kàu-lo̍h-lah
+
+22
+00:04:06,000 --> 00:04:14,000
+欲下車的旅客請趕緊下車
+beh lo̍h-chhia ê lú-khek chhiáⁿ kóaⁿ-kín lo̍h-chhia
+
+23
+00:04:14,000 --> 00:04:21,000
+頭前是現在的台北車頭
+Thâu chêng sī hiān-tài ê Tâi-pak chhia-thâu
+
+24
+00:04:21,000 --> 00:04:29,000
+我的理想和希望攏在這
+góa ê lí-sióng kap hi-bāng láng tī chia
+
+25
+00:04:29,000 --> 00:04:37,000
+一棟一棟的高樓大廈
+Chi̍t-tòng chi̍t-tòng ê ko-lâu-tāi-hā
+
+26
+00:04:37,000 --> 00:04:44,000
+不知有住多少像我這款的憨子
+m̄-chai ū tòa gōa-chē chhiūⁿ góa chit khoán ê gōng-kiáⁿ
+
+27
+00:04:44,000 --> 00:04:52,000
+卡早聽人唱台北不是我的家
+Khah-chá thiaⁿ lâng chhiùⁿ Tâi-pak put-sī góa ê ka
+
+28
+00:04:52,000 --> 00:05:00,000
+但是我一點攏無感覺
+tān-sī góa chi̍t-tiám-á lóng bô kám-kak
+
+29
+00:05:00,000 --> 00:05:08,000
+OH!啥咪攏不驚
+O͘~! siáⁿ-mi̍h lóng m̄ kiaⁿ
+
+30
+00:05:08,000 --> 00:05:15,000
+OH!向前走
+O͘~! hiòng chêng kiâⁿ
+
+31
+00:05:15,000 --> 00:05:22,000
+OH!啥咪攏不驚
+O͘~! siáⁿ-mi̍h lóng m̄ kiaⁿ
+
+32
+00:05:22,000 --> 00:05:30,000
+OH!向前走
+O͘~! hiòng chêng kiâⁿ
+  </script>
+
+  <script>
+    const video = document.getElementById('mainVideo');
+    const subtitleOverlay = document.getElementById('subtitleOverlay');
+    const subHanzi = document.getElementById('subHanzi');
+    const subPoj = document.getElementById('subPoj');
+    const lyricsList = document.getElementById('lyricsList');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+
+    let cues = [];
+    let showSubtitleOverlay = true;
+
+    function timeToSeconds(timeStr) {
+      const [hms, ms] = timeStr.trim().split(',');
+      const [h, m, s] = hms.split(':').map(Number);
+      return h * 3600 + m * 60 + s + (Number(ms) || 0) / 1000;
+    }
+
+    function formatShortTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function parseSRT(srtText) {
+      const blocks = srtText.replace(/
+/g, '
+').trim().split(/
+\s*
+/);
+      const parsed = [];
+      for (const block of blocks) {
+        const lines = block.split('
+').map(l => l.trim()).filter(Boolean);
+        if (lines.length >= 3) {
+          const timeMatch = lines[1].match(/(\d{2}:\d{2}:\d{2},\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2},\d{3})/);
+          if (timeMatch) {
+            parsed.push({
+              id: lines[0],
+              start: timeToSeconds(timeMatch[1]),
+              end: timeToSeconds(timeMatch[2]),
+              hanzi: lines[2] || '',
+              poj: lines.slice(3).join(' ') || ''
+            });
+          }
+        }
+      }
+      return parsed;
+    }
+
+    function renderLyrics() {
+      lyricsList.innerHTML = '';
+      cues.forEach((cue, index) => {
+        const item = document.createElement('div');
+        item.className = 'lyric-line';
+        item.dataset.index = index;
+        item.innerHTML = `
+          <span class="lyric-time-tag">${formatShortTime(cue.start)}</span>
+          <div class="hanzi-text">${cue.hanzi}</div>
+          <div class="poj-text">${cue.poj}</div>
+        `;
+        item.addEventListener('click', () => {
+          video.currentTime = cue.start;
+          video.play().catch(() => {});
+        });
+        lyricsList.appendChild(item);
+      });
+    }
+
+    async function initSubtitles() {
+      try {
+        const res = await fetch('./向前行.srt');
+        if (!res.ok) throw new Error('SRT fetch failed');
+        const text = await res.text();
+        cues = parseSRT(text);
+        statusDot.classList.remove('warn');
+        statusText.textContent = '已自動載入同目錄 向前行.mp4 kap 向前行.srt（點擊歌詞可跳轉播放）';
+      } catch (err) {
+        cues = parseSRT(document.getElementById('embedded-srt').textContent);
+        statusDot.classList.add('warn');
+        statusText.textContent = '已啟用內建字幕時間軸（上傳至 GitHub 同目錄後將自動讀取 向前行.mp4 / 向前行.srt）';
+      }
+      renderLyrics();
+    }
+
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime;
+      const activeIdx = cues.findIndex(c => t >= c.start && t <= c.end);
+
+      document.querySelectorAll('.lyric-line').forEach((el, idx) => {
+        el.classList.toggle('active-line', idx === activeIdx);
+      });
+
+      if (showSubtitleOverlay && activeIdx !== -1) {
+        subHanzi.textContent = cues[activeIdx].hanzi;
+        subPoj.textContent = cues[activeIdx].poj;
+        subtitleOverlay.style.display = 'block';
+      } else {
+        subtitleOverlay.style.display = 'none';
+      }
+    });
+
+    video.addEventListener('error', () => {
+      statusDot.classList.add('warn');
+      statusText.textContent = '找不到同目錄的「向前行.mp4」，請確認檔案名稱與位置，或點擊右側手動選取本地 MP4 測試';
+    });
+
+    // 疊加字幕開關
+    const btnToggleSub = document.getElementById('btnToggleSub');
+    btnToggleSub.addEventListener('click', () => {
+      showSubtitleOverlay = !showSubtitleOverlay;
+      btnToggleSub.classList.toggle('active', showSubtitleOverlay);
+      btnToggleSub.textContent = showSubtitleOverlay ? '顯示疊加字幕：開' : '顯示疊加字幕：關';
+      if (!showSubtitleOverlay) subtitleOverlay.style.display = 'none';
+    });
+
+    // 顯示模式切換
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        document.body.classList.remove('mode-hanzi-only', 'mode-poj-only');
+        if (mode === 'hanzi') document.body.classList.add('mode-hanzi-only');
+        if (mode === 'poj') document.body.classList.add('mode-poj-only');
+      });
+    });
+
+    // 字級切換
+    const fontScales = [
+      { label: '字級：小', hanzi: '1.15rem', poj: '0.98rem' },
+      { label: '字級：中', hanzi: '1.35rem', poj: '1.1rem' },
+      { label: '字級：大', hanzi: '1.6rem', poj: '1.3rem' }
+    ];
+    let currentFontIdx = 1;
+    const btnFontSize = document.getElementById('btnFontSize');
+    btnFontSize.addEventListener('click', () => {
+      currentFontIdx = (currentFontIdx + 1) % fontScales.length;
+      const scale = fontScales[currentFontIdx];
+      btnFontSize.textContent = scale.label;
+      document.documentElement.style.setProperty('--lyric-hanzi-size', scale.hanzi);
+      document.documentElement.style.setProperty('--lyric-poj-size', scale.poj);
+    });
+
+    // 手動載入本地檔案備援
+    document.getElementById('localVideoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        video.src = URL.createObjectURL(file);
+        statusDot.classList.remove('warn');
+        statusText.textContent = `已手動載入影片：${file.name}`;
+      }
+    });
+
+    document.getElementById('localSrtInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          cues = parseSRT(ev.target.result);
+          renderLyrics();
+          statusDot.classList.remove('warn');
+          statusText.textContent = `已手動載入字幕：${file.name}`;
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+    });
+
+    initSubtitles();
+
+    function attemptAutoplay() {
+      if (!video) return;
+      video.muted = true;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          statusText.textContent = '已自動開始播放（目前為靜音自動播放，可點右下角喇叭取消靜音）';
+        }).catch(() => {
+          statusText.textContent = '已載入同目錄 向前行.mp4 / 向前行.srt（請點擊影片播放鍵開始播放）';
+        });
+      }
+    }
+
+    video.addEventListener('canplay', attemptAutoplay, { once: true });
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(attemptAutoplay, 150);
+    });
+  </script>
+</body>
+</html>
