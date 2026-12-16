@@ -164,11 +164,11 @@
 
     .subtitle-box {
       display: inline-block;
-      background: rgba(15, 18, 20, 0.78);
+      background: rgba(15, 18, 20, 0.82);
       backdrop-filter: blur(4px);
       padding: 0.55rem 1.15rem;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       max-width: 92%;
     }
 
@@ -177,7 +177,7 @@
       font-size: clamp(1.05rem, 2.3vw, 1.45rem);
       font-weight: 700;
       letter-spacing: 0.05em;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.85);
     }
 
     .sub-poj {
@@ -185,8 +185,8 @@
       font-size: clamp(0.92rem, 1.9vw, 1.2rem);
       font-weight: 500;
       margin-top: 0.15rem;
-      line-height: 1.5;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      line-height: 1.55;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.85);
     }
 
     .status-bar {
@@ -215,6 +215,7 @@
       height: 8px;
       border-radius: 50%;
       background: #10B981;
+      flex-shrink: 0;
     }
 
     .dot.warn {
@@ -339,7 +340,7 @@
       font-size: var(--lyric-poj-size);
       font-weight: 500;
       color: #3B4252;
-      line-height: 1.85; /* 充足行高避免白話字變音符號裁切 */
+      line-height: 1.85;
       letter-spacing: 0.015em;
       margin-top: 0.2rem;
     }
@@ -413,7 +414,7 @@
       <div class="status-bar">
         <div class="status-pill" id="fileStatus">
           <span class="dot" id="statusDot"></span>
-          <span id="statusText">已連結同目錄檔案：向前行.mp4 / 向前行.srt（點擊下方歌詞可同步跳轉時間）</span>
+          <span id="statusText">正在載入字幕與歌詞時間軸...</span>
         </div>
         <div class="fallback-controls">
           <label class="btn-mini" for="localVideoInput">手動選取本地 MP4</label>
@@ -449,7 +450,7 @@
     國立成功大學台語師資班第二專長學分班公費第五期（張裕宏班）｜台語文 kap 多媒體製作 期尾功課｜學員：羅易文（2025K5013）
   </footer>
 
-  <!-- 內建備援 SRT 資料（確保本機直接雙擊開啟或網路延遲時仍可正常顯示時間軸） -->
+  <!-- 內建備援 SRT 資料 -->
   <script id="embedded-srt" type="text/plain">
 1
 00:00:23,000 --> 00:00:31,000
@@ -459,7 +460,7 @@ Hóe-chhia chiām-chiām leh khí-kiâⁿ
 2
 00:00:31,000 --> 00:00:38,000
 再會我的故鄉和親戚
-chài-hōe goán kò͘-hiong kap chhin-chiâⁿ
+chài-hōe goán kò-hiong kap chhin-chiâⁿ
 
 3
 00:00:38,000 --> 00:00:46,000
@@ -494,12 +495,12 @@ m̄-koán jû-hô lō͘ sī ka-kī kiâⁿ
 9
 00:01:25,000 --> 00:01:35,000
 OH!再會吧! OH!啥咪攏不驚
-O͘~! chài-hōe pa! O͘~! siáⁿ-mi̍h lóng m̄ kiaⁿ
+Ơ~! chài-hōe pa! Ơ~! siáⁿ-mih lóng m̄ kiaⁿ
 
 10
 00:01:40,000 --> 00:01:50,000
 OH!再會吧! OH!向前行
-O͘~! chài-hōe pa! O͘~! hiòng chêng kiâⁿ
+Ơ~! chài-hōe pa! Ơ~! hiòng chêng kiâⁿ
 
 11
 00:01:56,000 --> 00:02:03,000
@@ -544,17 +545,17 @@ thàn góa koh siàu-liân kóaⁿ-kín lâi phah-piàⁿ
 19
 00:02:57,000 --> 00:03:07,000
 OH!再會吧! OH!啥咪攏不驚
-O͘~! chài-hōe pa! O͘~! siáⁿ-mi̍h lóng m̄ kiaⁿ
+Ơ~! chài-hōe pa! Ơ~! siáⁿ-mih lóng m̄ kiaⁿ
 
 20
 00:03:12,000 --> 00:03:22,000
 OH!再會吧! OH!向前行
-O͘~! chài-hōe pa! O͘~! hiòng chêng kiâⁿ
+Ơ~! chài-hōe pa! Ơ~! hiòng chêng kiâⁿ
 
 21
 00:03:58,000 --> 00:04:06,000
 台北台北台北車站到啦
-Tâi-pak Tâi-pak Tâi-pak chhia-thâu kàu-lo̍h-lah
+Tâi-pak Tâi-pak Tâi-pak chhia-thâu kàu-lóh-lah
 
 22
 00:04:06,000 --> 00:04:14,000
@@ -594,22 +595,22 @@ tān-sī góa chi̍t-tiám-á lóng bô kám-kak
 29
 00:05:00,000 --> 00:05:08,000
 OH!啥咪攏不驚
-O͘~! siáⁿ-mi̍h lóng m̄ kiaⁿ
+Ơ~! siáⁿ-mih lóng m̄ kiaⁿ
 
 30
 00:05:08,000 --> 00:05:15,000
 OH!向前走
-O͘~! hiòng chêng kiâⁿ
+Ơ~! hiòng chêng kiâⁿ
 
 31
 00:05:15,000 --> 00:05:22,000
 OH!啥咪攏不驚
-O͘~! siáⁿ-mi̍h lóng m̄ kiaⁿ
+Ơ~! siáⁿ-mih lóng m̄ kiaⁿ
 
 32
 00:05:22,000 --> 00:05:30,000
 OH!向前走
-O͘~! hiòng chêng kiâⁿ
+Ơ~! hiòng chêng kiâⁿ
   </script>
 
   <script>
@@ -625,37 +626,37 @@ O͘~! hiòng chêng kiâⁿ
     let showSubtitleOverlay = true;
 
     function timeToSeconds(timeStr) {
-      const [hms, ms] = timeStr.trim().split(',');
-      const [h, m, s] = hms.split(':').map(Number);
-      return h * 3600 + m * 60 + s + (Number(ms) || 0) / 1000;
+      const parts = timeStr.trim().replace('.', ',').split(',');
+      const hms = parts[0].split(':').map(Number);
+      const ms = Number(parts[1]) || 0;
+      return hms[0] * 3600 + hms[1] * 60 + hms[2] + ms / 1000;
     }
 
     function formatShortTime(sec) {
       const m = Math.floor(sec / 60).toString().padStart(2, '0');
       const s = Math.floor(sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
+      return m + ':' + s;
     }
 
     function parseSRT(srtText) {
-      const blocks = srtText.replace(/
-/g, '
-').trim().split(/
-\s*
-/);
+      const cleanText = srtText.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+      const blocks = cleanText.split(/\n\s*\n/);
       const parsed = [];
-      for (const block of blocks) {
-        const lines = block.split('
-').map(l => l.trim()).filter(Boolean);
-        if (lines.length >= 3) {
-          const timeMatch = lines[1].match(/(\d{2}:\d{2}:\d{2},\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2},\d{3})/);
-          if (timeMatch) {
-            parsed.push({
-              id: lines[0],
-              start: timeToSeconds(timeMatch[1]),
-              end: timeToSeconds(timeMatch[2]),
-              hanzi: lines[2] || '',
-              poj: lines.slice(3).join(' ') || ''
-            });
+      for (let i = 0; i < blocks.length; i++) {
+        const lines = blocks[i].split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
+        if (lines.length >= 2) {
+          const timeLineIdx = lines.findIndex(function(l) { return l.indexOf('-->') !== -1; });
+          if (timeLineIdx !== -1) {
+            const timeMatch = lines[timeLineIdx].match(/(\d{2}:\d{2}:\d{2}[,.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,.]\d{3})/);
+            if (timeMatch) {
+              parsed.push({
+                id: lines[0],
+                start: timeToSeconds(timeMatch[1]),
+                end: timeToSeconds(timeMatch[2]),
+                hanzi: lines[timeLineIdx + 1] || '',
+                poj: lines.slice(timeLineIdx + 2).join(' ') || ''
+              });
+            }
           }
         }
       }
@@ -664,44 +665,27 @@ O͘~! hiòng chêng kiâⁿ
 
     function renderLyrics() {
       lyricsList.innerHTML = '';
-      cues.forEach((cue, index) => {
+      cues.forEach(function(cue, index) {
         const item = document.createElement('div');
         item.className = 'lyric-line';
         item.dataset.index = index;
-        item.innerHTML = `
-          <span class="lyric-time-tag">${formatShortTime(cue.start)}</span>
-          <div class="hanzi-text">${cue.hanzi}</div>
-          <div class="poj-text">${cue.poj}</div>
-        `;
-        item.addEventListener('click', () => {
+        item.innerHTML =
+          '<span class="lyric-time-tag">' + formatShortTime(cue.start) + '</span>' +
+          '<div class="hanzi-text">' + cue.hanzi + '</div>' +
+          '<div class="poj-text">' + cue.poj + '</div>';
+        item.addEventListener('click', function() {
           video.currentTime = cue.start;
-          video.play().catch(() => {});
+          video.play().catch(function() {});
         });
         lyricsList.appendChild(item);
       });
     }
 
-    async function initSubtitles() {
-      try {
-        const res = await fetch('./向前行.srt');
-        if (!res.ok) throw new Error('SRT fetch failed');
-        const text = await res.text();
-        cues = parseSRT(text);
-        statusDot.classList.remove('warn');
-        statusText.textContent = '已自動載入同目錄 向前行.mp4 kap 向前行.srt（點擊歌詞可跳轉播放）';
-      } catch (err) {
-        cues = parseSRT(document.getElementById('embedded-srt').textContent);
-        statusDot.classList.add('warn');
-        statusText.textContent = '已啟用內建字幕時間軸（上傳至 GitHub 同目錄後將自動讀取 向前行.mp4 / 向前行.srt）';
-      }
-      renderLyrics();
-    }
-
-    video.addEventListener('timeupdate', () => {
+    function syncSubtitleDisplay() {
       const t = video.currentTime;
-      const activeIdx = cues.findIndex(c => t >= c.start && t <= c.end);
+      const activeIdx = cues.findIndex(function(c) { return t >= c.start && t <= c.end; });
 
-      document.querySelectorAll('.lyric-line').forEach((el, idx) => {
+      document.querySelectorAll('.lyric-line').forEach(function(el, idx) {
         el.classList.toggle('active-line', idx === activeIdx);
       });
 
@@ -712,26 +696,52 @@ O͘~! hiòng chêng kiâⁿ
       } else {
         subtitleOverlay.style.display = 'none';
       }
-    });
+    }
 
-    video.addEventListener('error', () => {
+    async function initSubtitles() {
+      // 先立即渲染內建時間軸，確保歌詞與時間軸零延遲出現
+      cues = parseSRT(document.getElementById('embedded-srt').textContent);
+      renderLyrics();
+
+      try {
+        const res = await fetch('./向前行.srt');
+        if (!res.ok) throw new Error('SRT fetch failed');
+        const text = await res.text();
+        const fetchedCues = parseSRT(text);
+        if (fetchedCues.length > 0) {
+          cues = fetchedCues;
+          renderLyrics();
+          statusDot.classList.remove('warn');
+          statusText.textContent = '已自動載入同目錄 向前行.mp4 kap 向前行.srt（點擊下方歌詞可同步跳轉時間）';
+        }
+      } catch (err) {
+        statusDot.classList.remove('warn');
+        statusText.textContent = '已啟用內建雙語字幕與時間軸（支援離線與 GitHub 同步播放，點擊歌詞可跳轉）';
+      }
+      syncSubtitleDisplay();
+    }
+
+    video.addEventListener('timeupdate', syncSubtitleDisplay);
+    video.addEventListener('seeked', syncSubtitleDisplay);
+
+    video.addEventListener('error', function() {
       statusDot.classList.add('warn');
-      statusText.textContent = '找不到同目錄的「向前行.mp4」，請確認檔案名稱與位置，或點擊右側手動選取本地 MP4 測試';
+      statusText.textContent = '找不到同目錄的「向前行.mp4」，請確認檔案位置或點擊右側手動選取本地 MP4';
     });
 
     // 疊加字幕開關
     const btnToggleSub = document.getElementById('btnToggleSub');
-    btnToggleSub.addEventListener('click', () => {
+    btnToggleSub.addEventListener('click', function() {
       showSubtitleOverlay = !showSubtitleOverlay;
       btnToggleSub.classList.toggle('active', showSubtitleOverlay);
       btnToggleSub.textContent = showSubtitleOverlay ? '顯示疊加字幕：開' : '顯示疊加字幕：關';
-      if (!showSubtitleOverlay) subtitleOverlay.style.display = 'none';
+      syncSubtitleDisplay();
     });
 
     // 顯示模式切換
-    document.querySelectorAll('[data-mode]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('[data-mode]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('[data-mode]').forEach(function(b) { b.classList.remove('active'); });
         btn.classList.add('active');
         const mode = btn.dataset.mode;
         document.body.classList.remove('mode-hanzi-only', 'mode-poj-only');
@@ -748,7 +758,7 @@ O͘~! hiòng chêng kiâⁿ
     ];
     let currentFontIdx = 1;
     const btnFontSize = document.getElementById('btnFontSize');
-    btnFontSize.addEventListener('click', () => {
+    btnFontSize.addEventListener('click', function() {
       currentFontIdx = (currentFontIdx + 1) % fontScales.length;
       const scale = fontScales[currentFontIdx];
       btnFontSize.textContent = scale.label;
@@ -757,24 +767,25 @@ O͘~! hiòng chêng kiâⁿ
     });
 
     // 手動載入本地檔案備援
-    document.getElementById('localVideoInput').addEventListener('change', (e) => {
+    document.getElementById('localVideoInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (file) {
         video.src = URL.createObjectURL(file);
         statusDot.classList.remove('warn');
-        statusText.textContent = `已手動載入影片：${file.name}`;
+        statusText.textContent = '已手動載入影片：' + file.name;
       }
     });
 
-    document.getElementById('localSrtInput').addEventListener('change', (e) => {
+    document.getElementById('localSrtInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (file) {
         const reader = new FileReader();
-        reader.onload = (ev) => {
+        reader.onload = function(ev) {
           cues = parseSRT(ev.target.result);
           renderLyrics();
+          syncSubtitleDisplay();
           statusDot.classList.remove('warn');
-          statusText.textContent = `已手動載入字幕：${file.name}`;
+          statusText.textContent = '已手動載入字幕：' + file.name;
         };
         reader.readAsText(file, 'utf-8');
       }
@@ -787,16 +798,14 @@ O͘~! hiòng chêng kiâⁿ
       video.muted = true;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.then === 'function') {
-        playPromise.then(() => {
+        playPromise.then(function() {
           statusText.textContent = '已自動開始播放（目前為靜音自動播放，可點右下角喇叭取消靜音）';
-        }).catch(() => {
-          statusText.textContent = '已載入同目錄 向前行.mp4 / 向前行.srt（請點擊影片播放鍵開始播放）';
-        });
+        }).catch(function() {});
       }
     }
 
     video.addEventListener('canplay', attemptAutoplay, { once: true });
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', function() {
       setTimeout(attemptAutoplay, 150);
     });
   </script>
