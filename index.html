@@ -390,7 +390,7 @@
 
   <main class="container">
     <!-- 影片播放區塊 -->
-    <section class="card" aria-label="多媒體影片播放器">
+    <section class="card" id="videoSection" aria-label="多媒體影片播放器">
       <div class="section-header">
         <h2 class="section-title">🎬 多媒體影片 kap 雙語字幕</h2>
         <div class="controls-group">
@@ -674,7 +674,12 @@ OH!向前走
           '<div class="hanzi-text">' + cue.hanzi + '</div>' +
           '<div class="poj-text">' + cue.poj + '</div>';
         item.addEventListener('click', function() {
+          const videoSection = document.getElementById('videoSection');
+          if (videoSection) {
+            videoSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
           video.currentTime = cue.start;
+          syncSubtitleDisplay();
           video.play().catch(function() {});
         });
         lyricsList.appendChild(item);
